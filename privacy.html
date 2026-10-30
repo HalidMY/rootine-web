@@ -178,14 +178,15 @@
 <main id="top" class="wrap" data-lang="en">
 
   <h1>Privacy Policy</h1>
-  <p class="dateline">Last updated: 4 September 2026</p>
+  <p class="dateline">Last updated: 30 October 2026</p>
 
   <div class="glance">
     <h2>The short version</h2>
     <ul>
       <li><span>Rootine stores your habits and check-ins so they stay safe and sync across your devices.</span></li>
-      <li><span>We don't sell your data. There are <b>no ads, no analytics, and no tracking</b> in this app.</span></li>
-      <li><span>If the app crashes, a technical crash report goes to Sentry (EU). It never contains your habit names, email or password.</span></li>
+      <li><span>We don't sell your data. There are <b>no ads and no third-party tracking</b> in this app. If you allow it, the app records three anonymous usage events (setup finished, first check-in, Premium screen opened) under a random installation ID that is never linked to your account. You can turn this off in Profile.</span></li>
+      <li><span>If you allow crash reports and the app crashes, a technical crash report goes to Sentry (EU). It never contains your habit names, email or password. Turning crash reports off also deletes any reports still waiting on your phone.</span></li>
+      <li><span>Premium is sold through Google Play. Google's billing library sends its own technical data about your device to Google, and we can't switch that off from inside the app.</span></li>
       <li><span>You can delete your account and everything in it from inside the app, at any time.</span></li>
       <li><span>Your data is stored in the European Union (Ireland).</span></li>
     </ul>
@@ -213,7 +214,7 @@
   <section id="en-1">
     <h2 class="sec"><span class="num">01</span> Who we are</h2>
     <p>Rootine is a habit tracking app for Android. This policy explains what the app collects, why, and what control you have over it.</p>
-    <p>For the purposes of the UK GDPR and the EU GDPR, the developer of Rootine is the data controller. You can reach us at <a href="mailto:rootineteam@gmail.com">rootineteam@gmail.com</a>.</p>
+    <p>For the purposes of the UK GDPR and the EU GDPR, the data controller is Halid Mahmutyazicioglu, trading as Shougun Labs, London, United Kingdom. You can reach us at <a href="mailto:rootineteam@gmail.com">rootineteam@gmail.com</a>.</p>
   </section>
 
   <section id="en-2">
@@ -235,18 +236,37 @@
       <li>Growth stage and graduation progress</li>
       <li>Freeze token balance and usage</li>
       <li>Challenges you've started and your progress in them</li>
+      <li>Routines and goals you set up</li>
+      <li>Achievements you've unlocked</li>
+      <li>The history of each habit's schedule — which repeat pattern was in force during which period, so past streaks are judged by the rules that applied at the time</li>
+      <li>For each check-in, the UTC offset your phone was in at that moment, so the day is counted correctly when you travel or change time zone</li>
     </ul>
 
+    <h3>Premium purchases</h3>
+    <p>If you buy Premium, payment is handled entirely by Google Play — we never see your card details. What we store is a record of your entitlement: the plan you chose, whether it's active, when it expires, and the purchase token and order ID that Google Play issues. We use these to check with Google that the subscription is genuine and to unlock Premium on your devices.</p>
+    <p>When you buy, the app sends Google Play a one-way hash of your account identifier (a SHA-256 digest) so the purchase can be matched to your Rootine account later — for example when you restore Premium on a new device. Google keeps that hash with the purchase. It can't be turned back into your account identifier, but it does match your account one-to-one.</p>
+
     <h3>Crash reports</h3>
-    <p>If the app crashes or hits an unexpected error, a technical report is sent to our crash reporting provider, Sentry. It contains:</p>
+    <p>If you've allowed crash reports (asked during setup, changeable at any time in Profile) and the app crashes or hits an unexpected error, a technical report is sent to our crash reporting provider, Sentry. It contains:</p>
     <ul class="body">
       <li>The technical error and the point in the app where it happened</li>
       <li>App version, device model and Android version</li>
-      <li>A short trail of the last app screens and actions before the error, with personal text removed</li>
+      <li>A short trail of the last app screens and actions before the error, with the text removed</li>
       <li>A random installation identifier, so repeated reports from the same installation can be grouped. It is not linked to your account</li>
-      <li>Your IP address is visible to Sentry as part of the network connection, and Sentry derives an approximate, city-level location from it. We do not use this to identify you</li>
+      <li>Technical details about the device at that moment: battery level, free memory, free storage, network type (Wi-Fi or mobile), time zone, language and whether the device is rooted</li>
     </ul>
+    <p>Only crash events are sent. Session tracking is off, so Sentry doesn't learn when you open or close the app.</p>
     <p>Crash reports never contain your habit names, notes, email address, password or screenshots.</p>
+    <p>If you turn crash reports off, reporting stops immediately and any reports still waiting to be sent are deleted from your phone. If you turn it back on later, only new crashes are reported.</p>
+
+    <h3>Usage measurement</h3>
+    <p>If you've allowed anonymous usage statistics (asked during setup, changeable in Profile), the app sends at most three events to our own server so we can see whether new installs get through setup, reach their first check-in and open the Premium screen. Each event contains:</p>
+    <ul class="body">
+      <li>A random installation identifier, created when the first event is sent. It is never linked to your account at any stage: the request is made without your sign-in, and the record holds no account identifier. It changes if you uninstall and reinstall the app</li>
+      <li>The event: setup finished, first check-in, or Premium screen opened</li>
+      <li>When it happened, the app version and the app language</li>
+    </ul>
+    <p>Each event is recorded once per installation. Usage events never contain your email address, name, account identifier or habit data. You can turn usage measurement off in Profile at any time; events already recorded cannot be traced back to you, so they cannot be deleted individually. For the same reason, deleting your account does not remove them — there is nothing connecting them to you.</p>
 
     <h3>Stored only on your device</h3>
     <p>The following never leaves your phone and is never uploaded to our servers:</p>
@@ -264,32 +284,39 @@
       <tr><th>What</th><th>Why</th><th>Legal basis</th></tr>
       <tr><td>Account information</td><td>To create your account, sign you in, and keep your data tied to you</td><td>Performance of a contract</td></tr>
       <tr><td>Habit data</td><td>To provide the core function of the app and sync it across your devices</td><td>Performance of a contract</td></tr>
-      <tr><td>Crash reports</td><td>To find and fix bugs that make the app crash</td><td>Legitimate interest in keeping the app working</td></tr>
+      <tr><td>Premium entitlement record</td><td>To check with Google Play that your subscription is genuine and unlock Premium on your devices</td><td>Performance of a contract</td></tr>
+      <tr><td>Crash reports</td><td>To find and fix bugs that make the app crash</td><td>Your consent — asked during setup, changeable in Profile</td></tr>
+      <tr><td>Usage measurement</td><td>To see whether new installs finish setup, reach their first check-in and open the Premium screen</td><td>Your consent — asked during setup, changeable in Profile</td></tr>
     </table>
   </section>
 
   <section id="en-4">
     <h2 class="sec"><span class="num">04</span> Where it's stored</h2>
-    <p>Your account and habit data are stored on servers operated by <strong>Supabase</strong> in the <strong>European Union (Ireland)</strong>.</p>
+    <p>Your account and habit data are stored on servers operated by <strong>Supabase</strong> in the <strong>European Union (Ireland)</strong>. To provide the service, Supabase also processes technical connection data such as your IP address, as any hosting provider does.</p>
     <p>Crash reports are stored by <strong>Sentry</strong> in the <strong>European Union (Frankfurt, Germany)</strong>.</p>
     <ul class="body">
       <li>All traffic between the app and the server uses HTTPS encryption</li>
       <li>Database access is protected by row-level security, meaning your account can only ever read or write its own rows</li>
-      <li>We do not transfer your data outside the EU/EEA</li>
+      <li>The data we store ourselves does not leave the EU/EEA. What goes to Google Play (see section 5) is handled by Google under its own privacy policy</li>
     </ul>
   </section>
 
   <section id="en-5">
     <h2 class="sec"><span class="num">05</span> Who we share it with</h2>
     <p><strong>We do not sell your data, and we do not share it for advertising or marketing.</strong></p>
-    <p>Three service providers are involved in running the app:</p>
+    <p>These services are involved in running the app:</p>
     <table>
       <tr><th>Provider</th><th>Role</th><th>What they see</th></tr>
-      <tr><td>Supabase</td><td>Backend hosting and authentication, acting as our data processor</td><td>The account and habit data described above</td></tr>
-      <tr><td>Google</td><td>Sign-in, only if you choose "Sign in with Google"</td><td>Your Google account name and email</td></tr>
-      <tr><td>Sentry</td><td>Crash reporting, acting as our data processor</td><td>The crash reports described above</td></tr>
+      <tr><td>Supabase (Ireland)</td><td>Backend hosting and authentication, acting as our data processor</td><td>The account, habit and purchase data described above, plus technical connection data</td></tr>
+      <tr><td>Sentry (Germany)</td><td>Crash reporting, acting as our data processor — only if you allow crash reports</td><td>The crash reports described above</td></tr>
+      <tr><td>Google Play Billing</td><td>Payment for Premium, and the billing library's own telemetry</td><td>Your purchase, the one-way hash of your account identifier, and the technical device data described below</td></tr>
+      <tr><td>Google Credential Manager</td><td>Sign-in, only if you choose "Sign in with Google"</td><td>Your Google account name and email, and that you signed in to Rootine</td></tr>
+      <tr><td>Google Fonts provider</td><td>Downloads the app's font through Google Play services</td><td>The download request from your device. No app data is sent</td></tr>
     </table>
-    <p>Rootine contains <strong>no analytics, no advertising SDKs and no tracking libraries</strong>. Sentry is the only third-party SDK in the app, and it is used solely for crash reporting.</p>
+    <p>Rootine contains <strong>no advertising SDKs and no third-party analytics or tracking libraries</strong>. The third-party code in the app is exactly what's listed above: the Supabase client, Sentry, the Google Play Billing library, Google Credential Manager and the Google Fonts provider. The usage events described above go to our own database at Supabase and nowhere else.</p>
+
+    <h3>Google Play's own technical data</h3>
+    <p>Rootine sells Premium through Google's Play Billing library. That library sends its own technical data to Google, separately from anything we collect: your device model and manufacturer, the Android build, language, country and mobile network code. This happens because the library is part of the app. We don't control it, we don't receive it, and it cannot be switched off from inside the app. Google handles that data under its own privacy policy.</p>
     <p>We may disclose data if we're legally required to — for example, in response to a valid court order.</p>
   </section>
 
@@ -313,6 +340,7 @@
     <h2 class="sec"><span class="num">08</span> How long we keep it</h2>
     <p>We keep your data for as long as your account exists. When you delete your account, it's removed from our servers immediately and permanently — there's no recovery window and no archived copy.</p>
     <p>Crash reports are kept by Sentry for 90 days and then deleted automatically. They are not linked to your account, so they are not affected by account deletion.</p>
+    <p>Usage events are kept for 12 months and then deleted. They are not linked to your account, so they are not affected by account deletion.</p>
   </section>
 
   <section id="en-9">
@@ -335,11 +363,11 @@
     <p>Open Rootine and go to <strong>Profile → Delete account</strong>. You'll be asked to confirm, then everything below is removed:</p>
     <ul class="body">
       <li>Your account and sign-in credentials</li>
-      <li>All habits, check-ins, freeze tokens and challenges — on our servers and on your device</li>
+      <li>All habits, check-ins, freeze tokens, challenges, routines, goals, achievements and your Premium entitlement record — on our servers and on your device</li>
       <li>Your profile photo and app preferences</li>
       <li>Any scheduled reminders</li>
     </ul>
-    <p>If you no longer have the app installed, you can request deletion instead — see the <a href="delete-account.html">account deletion page</a>.</p>
+    <p>Anonymous usage records are not removed, because nothing links them to your account (see "Usage measurement" in section 2). The full list is on the <a href="delete-account.html">account deletion page</a>, where you can also request deletion if you no longer have the app installed.</p>
   </section>
 
   <section id="en-11">
@@ -363,14 +391,15 @@
 <main class="wrap" data-lang="tr" hidden>
 
   <h1>Gizlilik Politikası</h1>
-  <p class="dateline">Son güncelleme: 4 Eylül 2026</p>
+  <p class="dateline">Son güncelleme: 30 Ekim 2026</p>
 
   <div class="glance">
     <h2>Kısaca</h2>
     <ul>
       <li><span>Rootine; alışkanlıklarını ve tamamlamalarını güvende tutmak ve cihazların arasında eşitlemek için saklar.</span></li>
-      <li><span>Verilerini satmıyoruz. Uygulamada <b>reklam, analitik ve takip yok</b>.</span></li>
-      <li><span>Uygulama çökerse Sentry'ye (AB) teknik bir çökme raporu gider. Bu rapor alışkanlık adlarını, e-postanı ya da şifreni asla içermez.</span></li>
+      <li><span>Verilerini satmıyoruz. Uygulamada <b>reklam ve üçüncü taraf takibi yok</b>. İzin verirsen uygulama, hesabına asla bağlanmayan rastgele bir kurulum kimliği altında üç anonim kullanım olayı kaydeder (kurulum bitti, ilk işaretleme, Premium ekranı açıldı). Bunu Profil'den kapatabilirsin.</span></li>
+      <li><span>Çökme raporlarına izin verdiysen ve uygulama çökerse Sentry'ye (AB) teknik bir çökme raporu gider. Bu rapor alışkanlık adlarını, e-postanı ya da şifreni asla içermez. Çökme raporlarını kapatınca telefonunda gönderilmeyi bekleyen raporlar da silinir.</span></li>
+      <li><span>Premium, Google Play üzerinden satılır. Google'ın ödeme kütüphanesi cihazın hakkında kendi teknik verisini Google'a gönderir; bunu uygulama içinden kapatamıyoruz.</span></li>
       <li><span>Hesabını ve içindeki her şeyi istediğin an uygulama içinden silebilirsin.</span></li>
       <li><span>Verilerin Avrupa Birliği'nde (İrlanda) saklanıyor.</span></li>
     </ul>
@@ -398,7 +427,7 @@
   <section id="tr-1">
     <h2 class="sec"><span class="num">01</span> Kimiz</h2>
     <p>Rootine, Android için bir alışkanlık takip uygulamasıdır. Bu politika uygulamanın neleri topladığını, neden topladığını ve senin bunun üzerinde nasıl bir kontrolün olduğunu anlatır.</p>
-    <p>İngiltere GDPR'ı ve AB GDPR'ı kapsamında veri sorumlusu Rootine'in geliştiricisidir. Bize <a href="mailto:rootineteam@gmail.com">rootineteam@gmail.com</a> adresinden ulaşabilirsin.</p>
+    <p>İngiltere GDPR'ı ve AB GDPR'ı kapsamında veri sorumlusu, Shougun Labs adıyla faaliyet gösteren Halid Mahmutyazicioglu'dur (Londra, Birleşik Krallık). Bize <a href="mailto:rootineteam@gmail.com">rootineteam@gmail.com</a> adresinden ulaşabilirsin.</p>
   </section>
 
   <section id="tr-2">
@@ -420,18 +449,37 @@
       <li>Büyüme aşaması ve mezuniyet ilerlemen</li>
       <li>Dondurma jetonu bakiyen ve kullanımın</li>
       <li>Başlattığın challenge'lar ve bunlardaki ilerlemen</li>
+      <li>Kurduğun rutinler ve hedefler</li>
+      <li>Kazandığın başarımlar</li>
+      <li>Her alışkanlığın program geçmişi — hangi dönemde hangi tekrar düzeninin geçerli olduğu; böylece geçmiş seriler o sırada geçerli olan kurala göre değerlendirilir</li>
+      <li>Her işaretlemede, telefonunun o andaki UTC saat farkı; böylece seyahatte ya da saat dilimi değişince gün doğru sayılır</li>
     </ul>
 
+    <h3>Premium satın almaları</h3>
+    <p>Premium alırsan ödemeyi tamamen Google Play yürütür — kart bilgilerini hiçbir zaman görmeyiz. Bizim sakladığımız, yetki kaydındır: seçtiğin plan, aktif olup olmadığı, ne zaman biteceği ve Google Play'in verdiği satın alma jetonu ile sipariş kimliği. Bunları aboneliğin gerçek olduğunu Google'a sormak ve Premium'u cihazlarında açmak için kullanırız.</p>
+    <p>Satın alma sırasında uygulama, Google Play'e hesap kimliğinin tek yönlü özetini (SHA-256) gönderir; böylece satın alma daha sonra — örneğin yeni bir cihazda Premium'u geri yüklerken — Rootine hesabınla eşleştirilebilir. Google bu özeti satın almayla birlikte saklar. Özet hesap kimliğine geri çevrilemez, ama hesabınla bire bir eşleşir.</p>
+
     <h3>Çökme raporları</h3>
-    <p>Uygulama çökerse ya da beklenmedik bir hatayla karşılaşırsa, çökme raporlama sağlayıcımız Sentry'ye teknik bir rapor gönderilir. Bu rapor şunları içerir:</p>
+    <p>Çökme raporlarına izin verdiysen (kurulumda sorulur, Profil'den istediğin an değiştirebilirsin) ve uygulama çöker ya da beklenmedik bir hatayla karşılaşırsa, çökme raporlama sağlayıcımız Sentry'ye teknik bir rapor gönderilir. Bu rapor şunları içerir:</p>
     <ul class="body">
       <li>Teknik hata ve uygulamada oluştuğu nokta</li>
       <li>Uygulama sürümü, cihaz modeli ve Android sürümü</li>
-      <li>Hatadan önceki son ekranların ve işlemlerin kısa izi; kişisel metinler çıkarılmış hâlde</li>
+      <li>Hatadan önceki son ekranların ve işlemlerin kısa izi; metinleri çıkarılmış hâlde</li>
       <li>Aynı kurulumdan gelen raporların gruplanabilmesi için rastgele bir kurulum kimliği. Hesabınla ilişkilendirilmez</li>
-      <li>IP adresin, ağ bağlantısının bir parçası olarak Sentry tarafından görülür ve Sentry bundan şehir düzeyinde yaklaşık bir konum türetir. Bunu seni tanımlamak için kullanmayız</li>
+      <li>Cihazın o andaki teknik durumu: pil seviyesi, boş bellek, boş depolama, ağ türü (Wi-Fi ya da mobil), saat dilimi, dil ve cihazın root'lu olup olmadığı</li>
     </ul>
+    <p>Yalnızca çökme olayları gönderilir. Oturum takibi kapalıdır; yani Sentry uygulamayı ne zaman açıp kapattığını öğrenmez.</p>
     <p>Çökme raporları alışkanlık adlarını, notlarını, e-posta adresini, şifreni ya da ekran görüntülerini hiçbir zaman içermez.</p>
+    <p>Çökme raporlarını kapatırsan raporlama hemen durur ve telefonunda gönderilmeyi bekleyen raporlar da silinir. Sonradan yeniden açarsan yalnızca yeni çökmeler raporlanır.</p>
+
+    <h3>Kullanım ölçümü</h3>
+    <p>Anonim kullanım istatistiklerine izin verdiysen (kurulumda sorulur, Profil'den değiştirebilirsin) uygulama, yeni kurulumların kurulumu bitirip bitirmediğini, ilk işaretlemeye ulaşıp ulaşmadığını ve Premium ekranını açıp açmadığını görebilmemiz için kendi sunucumuza en fazla üç olay gönderir. Her olay şunları içerir:</p>
+    <ul class="body">
+      <li>Rastgele bir kurulum kimliği; ilk olay gönderilirken üretilir. Hesabına hiçbir aşamada bağlanmaz: istek oturumun olmadan gider ve kayıtta hesap kimliği yoktur. Uygulamayı kaldırıp yeniden kurarsan değişir</li>
+      <li>Olay: kurulum bitti, ilk işaretleme ya da Premium ekranı açıldı</li>
+      <li>Ne zaman olduğu, uygulama sürümü ve uygulama dili</li>
+    </ul>
+    <p>Her olay kurulum başına bir kez kaydedilir. Kullanım olayları e-posta adresini, adını, hesap kimliğini ya da alışkanlık verilerini hiçbir zaman içermez. Kullanım ölçümünü Profil'den istediğin an kapatabilirsin; kaydedilmiş olaylar sana geri izlenemez, bu yüzden tek tek silinemez. Aynı nedenle hesabını silmek bu kayıtları kaldırmaz — onları sana bağlayan hiçbir şey yoktur.</p>
 
     <h3>Yalnızca cihazında duranlar</h3>
     <p>Aşağıdakiler telefonundan hiç çıkmaz, sunucularımıza yüklenmez:</p>
@@ -449,32 +497,39 @@
       <tr><th>Ne</th><th>Niçin</th><th>Hukuki dayanak</th></tr>
       <tr><td>Hesap bilgileri</td><td>Hesabını oluşturmak, girişini sağlamak ve verilerini sana bağlı tutmak</td><td>Sözleşmenin ifası</td></tr>
       <tr><td>Alışkanlık verileri</td><td>Uygulamanın temel işlevini sunmak ve cihazların arasında eşitlemek</td><td>Sözleşmenin ifası</td></tr>
-      <tr><td>Çökme raporları</td><td>Uygulamayı çökerten hataları bulmak ve düzeltmek</td><td>Uygulamayı çalışır tutmaya yönelik meşru menfaat</td></tr>
+      <tr><td>Premium yetki kaydı</td><td>Aboneliğin gerçek olduğunu Google Play'e sormak ve Premium'u cihazlarında açmak</td><td>Sözleşmenin ifası</td></tr>
+      <tr><td>Çökme raporları</td><td>Uygulamayı çökerten hataları bulmak ve düzeltmek</td><td>Rızan — kurulumda sorulur, Profil'den değiştirilebilir</td></tr>
+      <tr><td>Kullanım ölçümü</td><td>Yeni kurulumların kurulumu bitirip bitirmediğini, ilk işaretlemeye ulaşıp ulaşmadığını ve Premium ekranını açıp açmadığını görmek</td><td>Rızan — kurulumda sorulur, Profil'den değiştirilebilir</td></tr>
     </table>
   </section>
 
   <section id="tr-4">
     <h2 class="sec"><span class="num">04</span> Nerede saklanıyor</h2>
-    <p>Hesap ve alışkanlık verilerin, <strong>Supabase</strong> tarafından işletilen ve <strong>Avrupa Birliği'nde (İrlanda)</strong> bulunan sunucularda saklanır.</p>
+    <p>Hesap ve alışkanlık verilerin, <strong>Supabase</strong> tarafından işletilen ve <strong>Avrupa Birliği'nde (İrlanda)</strong> bulunan sunucularda saklanır. Supabase, hizmeti sunabilmek için her barındırma sağlayıcısı gibi IP adresin benzeri teknik bağlantı verilerini de işler.</p>
     <p>Çökme raporları, <strong>Sentry</strong> tarafından <strong>Avrupa Birliği'nde (Frankfurt, Almanya)</strong> saklanır.</p>
     <ul class="body">
       <li>Uygulama ile sunucu arasındaki tüm trafik HTTPS ile şifrelenir</li>
       <li>Veritabanı erişimi satır düzeyi güvenlikle korunur; yani hesabın yalnızca kendi satırlarını okuyabilir ve yazabilir</li>
-      <li>Verilerini AB/AEA dışına aktarmıyoruz</li>
+      <li>Kendi sakladığımız veriler AB/AEA dışına çıkmaz. Google Play'e gidenler (5. bölüm) Google'ın kendi gizlilik politikasına göre işlenir</li>
     </ul>
   </section>
 
   <section id="tr-5">
     <h2 class="sec"><span class="num">05</span> Kimlerle paylaşıyoruz</h2>
     <p><strong>Verilerini satmıyoruz ve reklam veya pazarlama amacıyla paylaşmıyoruz.</strong></p>
-    <p>Uygulamanın çalışması için üç hizmet sağlayıcı devrede:</p>
+    <p>Uygulamanın çalışmasında şu hizmetler devrede:</p>
     <table>
       <tr><th>Sağlayıcı</th><th>Rolü</th><th>Gördüğü veri</th></tr>
-      <tr><td>Supabase</td><td>Altyapı ve kimlik doğrulama — veri işleyenimiz</td><td>Yukarıda anlatılan hesap ve alışkanlık verileri</td></tr>
-      <tr><td>Google</td><td>Giriş — yalnızca "Google ile giriş yap"ı seçersen</td><td>Google hesabındaki adın ve e-posta adresin</td></tr>
-      <tr><td>Sentry</td><td>Çökme raporlama, veri işleyenimiz olarak</td><td>Yukarıda anlatılan çökme raporları</td></tr>
+      <tr><td>Supabase (İrlanda)</td><td>Altyapı ve kimlik doğrulama — veri işleyenimiz</td><td>Yukarıda anlatılan hesap, alışkanlık ve satın alma verileri; ayrıca teknik bağlantı verileri</td></tr>
+      <tr><td>Sentry (Almanya)</td><td>Çökme raporlama, veri işleyenimiz olarak — yalnızca çökme raporlarına izin verdiysen</td><td>Yukarıda anlatılan çökme raporları</td></tr>
+      <tr><td>Google Play Billing</td><td>Premium ödemesi ve ödeme kütüphanesinin kendi telemetrisi</td><td>Satın alman, hesap kimliğinin tek yönlü özeti ve aşağıda anlatılan teknik cihaz verileri</td></tr>
+      <tr><td>Google Credential Manager</td><td>Giriş — yalnızca "Google ile giriş yap"ı seçersen</td><td>Google hesabındaki adın ve e-posta adresin, bir de Rootine'e giriş yaptığın bilgisi</td></tr>
+      <tr><td>Google Fonts sağlayıcısı</td><td>Uygulamanın yazı tipini Google Play hizmetleri üzerinden indirir</td><td>Cihazından giden indirme isteği. Uygulama verisi gönderilmez</td></tr>
     </table>
-    <p>Rootine'de <strong>analitik, reklam SDK'sı ve takip kütüphanesi yoktur</strong>. Uygulamadaki tek üçüncü taraf SDK Sentry'dir ve yalnızca çökme raporlama için kullanılır.</p>
+    <p>Rootine'de <strong>reklam SDK'sı, üçüncü taraf analitik ve takip kütüphanesi yoktur</strong>. Uygulamadaki üçüncü taraf kod tam olarak yukarıdakilerdir: Supabase istemcisi, Sentry, Google Play Billing kütüphanesi, Google Credential Manager ve Google Fonts sağlayıcısı. Yukarıda anlatılan kullanım olayları Supabase'deki kendi veritabanımıza gider, başka hiçbir yere gitmez.</p>
+
+    <h3>Google Play'in kendi teknik verisi</h3>
+    <p>Rootine, Premium'u Google'ın Play Billing kütüphanesiyle satar. Bu kütüphane, bizim topladıklarımızdan ayrı olarak Google'a kendi teknik verisini gönderir: cihaz modelin ve üreticisi, Android yapısı, dil, ülke ve mobil şebeke kodu. Bu, kütüphane uygulamanın bir parçası olduğu için olur. Bunu biz kontrol etmiyoruz, bize ulaşmıyor ve uygulama içinden kapatılamıyor. Google bu veriyi kendi gizlilik politikasına göre işler.</p>
     <p>Hukuken zorunlu olduğumuz durumlarda — örneğin geçerli bir mahkeme kararı üzerine — veri paylaşabiliriz.</p>
   </section>
 
@@ -498,6 +553,7 @@
     <h2 class="sec"><span class="num">08</span> Ne kadar süre saklıyoruz</h2>
     <p>Verilerini hesabın var olduğu sürece saklarız. Hesabını sildiğinde sunucularımızdan anında ve kalıcı olarak kaldırılır — geri alma süresi ya da arşiv kopyası yoktur.</p>
     <p>Çökme raporları Sentry'de 90 gün tutulur, sonra kendiliğinden silinir. Hesabınla ilişkilendirilmedikleri için hesap silmeden etkilenmezler.</p>
+    <p>Kullanım olayları 12 ay tutulur, sonra silinir. Hesabınla ilişkilendirilmedikleri için hesap silmeden etkilenmezler.</p>
   </section>
 
   <section id="tr-9">
@@ -520,11 +576,11 @@
     <p>Rootine'i aç ve <strong>Profil → Hesabı Sil</strong> yolunu izle. Onay istendikten sonra aşağıdakilerin tamamı kaldırılır:</p>
     <ul class="body">
       <li>Hesabın ve giriş bilgilerin</li>
-      <li>Tüm alışkanlıklar, tamamlamalar, dondurma jetonları ve challenge'lar — hem sunucumuzda hem cihazında</li>
+      <li>Tüm alışkanlıklar, tamamlamalar, dondurma jetonları, challenge'lar, rutinler, hedefler, başarımlar ve Premium yetki kaydın — hem sunucumuzda hem cihazında</li>
       <li>Profil fotoğrafın ve uygulama tercihlerin</li>
       <li>Zamanlanmış tüm hatırlatmalar</li>
     </ul>
-    <p>Uygulama artık kurulu değilse silme talebinde bulunabilirsin — <a href="delete-account.html">hesap silme sayfasına</a> bak.</p>
+    <p>Anonim kullanım kayıtları kaldırılmaz; çünkü onları hesabına bağlayan hiçbir şey yoktur (2. bölümdeki "Kullanım ölçümü"ne bak). Tam liste <a href="delete-account.html">hesap silme sayfasında</a>; uygulama artık kurulu değilse silme talebini de oradan iletebilirsin.</p>
   </section>
 
   <section id="tr-11">
